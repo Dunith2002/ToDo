@@ -24,7 +24,7 @@ builder.Services.AddCors(options =>
 
 
 builder.Services.AddControllers()
-    // PHASE 2 (1): make [ApiController]'s automatic 400 use our ErrorDetails shape
+    
     .ConfigureApiBehaviorOptions(options =>
     {
         options.InvalidModelStateResponseFactory = context =>
