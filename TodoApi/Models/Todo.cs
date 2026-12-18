@@ -15,8 +15,7 @@ namespace TodoApi.Models
         public string? Description { get; set; }
 
         [Column("IS_COMPLETED")]
-        public int IsCompleted { get; set; }          // NUMBER(1): 0 or 1
-
+        public int IsCompleted { get; set; }          
         [Column("CREATED_AT")]
         public DateTime CreatedAt { get; set; }
 
