@@ -1,0 +1,15 @@
+ToDo.API/
+├── Constants/
+│   ├── AppMessages.cs
+│   └── TodoMessages.cs
+├── Exceptions/
+│   └── CustomExceptions/
+│       ├── ResourceNotFoundException.cs
+│       ├── DuplicateTodoException.cs
+│       └── UrlNotFoundException.cs
+├── Middleware/
+│   └── GlobalExceptionHandlerMiddleware.cs
+├── Models/
+│   └── ErrorDetails.cs            ← new file in the existing folder
+└── Utilities/
+    └── ExceptionMapper.cs
