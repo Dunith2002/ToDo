@@ -20,9 +20,10 @@ namespace TodoApi.Utilities
 
             int statusCode;
 
-            
+           
             switch (exception)
             {
+                
                 case ResourceNotFoundException notFound:
                     statusCode = (int)HttpStatusCode.NotFound;               // 404
                     errorDetails.Message = notFound.Message;
@@ -41,6 +42,12 @@ namespace TodoApi.Utilities
                     errorDetails.ErrorReason = "DUPLICATE_TODO";
                     break;
 
+                case ResourceConflictException conflict:                     
+                    statusCode = (int)HttpStatusCode.Conflict;               // 409
+                    errorDetails.Message = conflict.Message;
+                    errorDetails.ErrorReason = "RESOURCE_CONFLICT";
+                    break;
+
                 case ArgumentException arg:
                     statusCode = (int)HttpStatusCode.BadRequest;             // 400
                     errorDetails.Message = arg.Message;
@@ -54,9 +61,24 @@ namespace TodoApi.Utilities
                     errorDetails.ErrorReason = "UNIQUE_CONSTRAINT_VIOLATION";
                     break;
 
+                
+                case DbUpdateException { InnerException: OracleException { Number: 2291 } }:
+                    statusCode = (int)HttpStatusCode.NotFound;               // 404
+                    errorDetails.Message = "The related record does not exist.";
+                    errorDetails.ErrorReason = "PARENT_NOT_FOUND";
+                    break;
+
+                
+                case DbUpdateException { InnerException: OracleException { Number: 2292 } }:
+                    statusCode = (int)HttpStatusCode.Conflict;               // 409
+                    errorDetails.Message = "This record is still used by other records and cannot be deleted.";
+                    errorDetails.ErrorReason = "CHILD_RECORDS_EXIST";
+                    break;
+
+          
                 case DbUpdateException:
-                case DbException:                                            
-                    statusCode = (int)HttpStatusCode.InternalServerError;    
+                case DbException:                                           
+                    statusCode = (int)HttpStatusCode.InternalServerError;    // 500
                     errorDetails.Message = AppMessages.Errors.DatabaseError; 
                     errorDetails.ErrorReason = "DATABASE_OPERATION_FAILED";
                     break;

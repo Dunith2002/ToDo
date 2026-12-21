@@ -21,5 +21,7 @@ namespace TodoApi.Models
 
         [Column("UPDATED_AT")]
         public DateTime? UpdatedAt { get; set; }
+
+        public ICollection<TodoComment> Comments { get; set; } = new List<TodoComment>();
     }
 }

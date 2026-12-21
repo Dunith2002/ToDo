@@ -10,11 +10,14 @@ namespace TodoApi.Services
 {
     public class TodoService : ITodoService
     {
-        private readonly ITodoRepository _todoRepository;
+    private readonly ITodoRepository _todoRepository;
+    private readonly ITodoCommentRepository _commentRepository; 
 
-        public TodoService(ITodoRepository todoRepository)
+
+        public TodoService(ITodoRepository todoRepository, ITodoCommentRepository commentRepository)
         {
             _todoRepository = todoRepository;
+            _commentRepository = commentRepository; 
         }
 
         public async Task<IEnumerable<TodoResponseDto>> GetAllTodosAsync()
@@ -50,11 +53,18 @@ namespace TodoApi.Services
 
         public async Task DeleteTodoAsync(int id)
         {
-            var existing = await GetExistingTodoAsync(id);
+            var existing = await GetExistingTodoAsync(id);              
+
+            var commentCount = await _commentRepository.CountByTodoIdAsync(id);
+            if (commentCount > 0)                                       
+            {
+                throw new ResourceConflictException(
+                    string.Format(TodoCommentMessages.Errors.TodoHasComments, id, commentCount));
+            }
+
             await _todoRepository.DeleteAsync(existing);
         }
 
-        // ---- private helpers: one place for each rule ----
 
         private async Task<Todo> GetExistingTodoAsync(int id)
         {

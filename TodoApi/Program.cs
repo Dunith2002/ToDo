@@ -57,7 +57,9 @@ builder.Services.AddOpenApi(options =>
 
 
 builder.Services.AddScoped<ITodoRepository, TodoRepository>();
+builder.Services.AddScoped<ITodoCommentRepository, TodoCommentRepository>();   // NEW
 builder.Services.AddScoped<ITodoService, TodoService>();
+builder.Services.AddScoped<ITodoCommentService, TodoCommentService>();         // NEW
 
 var app = builder.Build();
 
